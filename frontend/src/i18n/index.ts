@@ -1,0 +1,447 @@
+import { LanguageCode } from '../types';
+
+export interface Translations {
+  app_name: string;
+  tagline: string;
+  greeting: string;
+  talk_to_voicecare: string;
+  listening: string;
+  processing: string;
+  speak_now: string;
+  tap_to_speak: string;
+  confirm_info_question: string;
+  confirm_and_save: string;
+  edit_info: string;
+  cancel: string;
+  
+  // Navigation
+  nav_home: string;
+  nav_records: string;
+  nav_meds: string;
+  nav_reminders: string;
+  nav_documents: string;
+  nav_search: string;
+  nav_family: string;
+  nav_settings: string;
+  
+  // Quick Actions
+  action_add_history: string;
+  action_record_med: string;
+  action_set_reminder: string;
+  action_upload_doc: string;
+  action_search: string;
+  
+  // Sections
+  section_upcoming_reminders: string;
+  section_recent_activity: string;
+  section_recent_docs: string;
+  section_quick_actions: string;
+  
+  // Common
+  save: string;
+  delete: string;
+  edit: string;
+  close: string;
+  view: string;
+  download: string;
+  search_placeholder: string;
+  no_records: string;
+  no_reminders: string;
+  no_documents: string;
+  completed: string;
+  snooze: string;
+  due_now: string;
+  original_transcript: string;
+  english_translation: string;
+  notes: string;
+  date: string;
+  time: string;
+  category: string;
+  condition: string;
+  medicine: string;
+  dosage: string;
+  frequency: string;
+  treatment: string;
+  hospital: string;
+  family_profile: string;
+  language: string;
+  theme: string;
+  text_size: string;
+  high_contrast: string;
+  logout: string;
+}
+
+export const translations: Record<LanguageCode, Translations> = {
+  en: {
+    app_name: 'VoiceCare',
+    tagline: 'Your Health. Your Language. Your Voice.',
+    greeting: 'Hello',
+    talk_to_voicecare: 'Talk to VoiceCare',
+    listening: 'Listening to your voice...',
+    processing: 'Understanding your speech...',
+    speak_now: 'Speak naturally in your mother tongue...',
+    tap_to_speak: 'Tap microphone to speak',
+    confirm_info_question: 'Did I understand your information correctly?',
+    confirm_and_save: 'Confirm & Save',
+    edit_info: 'Edit Information',
+    cancel: 'Cancel',
+    nav_home: 'Home',
+    nav_records: 'Health Records',
+    nav_meds: 'Medicines',
+    nav_reminders: 'Reminders',
+    nav_documents: 'Documents',
+    nav_search: 'Search Health',
+    nav_family: 'Family Profiles',
+    nav_settings: 'Settings',
+    action_add_history: 'Add Medical History',
+    action_record_med: 'Record Medication',
+    action_set_reminder: 'Set Reminder',
+    action_upload_doc: 'Upload Document',
+    action_search: 'Search Records',
+    section_upcoming_reminders: 'Upcoming Reminders',
+    section_recent_activity: 'Recent Health Activity',
+    section_recent_docs: 'Health Documents',
+    section_quick_actions: 'Quick Voice Actions',
+    save: 'Save',
+    delete: 'Delete',
+    edit: 'Edit',
+    close: 'Close',
+    view: 'View',
+    download: 'Download',
+    search_placeholder: 'Search health records or ask a question...',
+    no_records: 'No health records recorded yet.',
+    no_reminders: 'No active reminders scheduled.',
+    no_documents: 'No documents uploaded yet.',
+    completed: 'Mark Taken',
+    snooze: 'Snooze 15m',
+    due_now: 'Medicine Due Now',
+    original_transcript: 'Original Voice Transcript',
+    english_translation: 'English Translation',
+    notes: 'Notes',
+    date: 'Date',
+    time: 'Time',
+    category: 'Category',
+    condition: 'Condition / Illness',
+    medicine: 'Medicine Name',
+    dosage: 'Dosage',
+    frequency: 'Frequency',
+    treatment: 'Treatment Received',
+    hospital: 'Hospital / Clinic',
+    family_profile: 'Health Profile',
+    language: 'Preferred Language',
+    theme: 'Display Theme',
+    text_size: 'Text Size',
+    high_contrast: 'High Contrast',
+    logout: 'Sign Out'
+  },
+  te: {
+    app_name: 'వాయిస్ కేర్ (VoiceCare)',
+    tagline: 'మీ ఆరోగ్యం. మీ భాష. మీ స్వరం.',
+    greeting: 'నమస్కారం',
+    talk_to_voicecare: 'వాయిస్ కేర్‌తో మాట్లాడండి',
+    listening: 'మీ స్వరాన్ని వింటున్నాము...',
+    processing: 'మీ మాటలను అర్థం చేసుకుంటున్నాము...',
+    speak_now: 'మీ మాతృభాషలో సహజంగా మాట్లాడండి...',
+    tap_to_speak: 'మాట్లాడటానికి మైక్రోఫోన్ నొక్కండి',
+    confirm_info_question: 'మీ సమాచారాన్ని నేను సరిగ్గా అర్థం చేసుకున్నానా?',
+    confirm_and_save: 'నిర్ధారించి భద్రపరచు',
+    edit_info: 'సవరించు',
+    cancel: 'రద్దు చేయి',
+    nav_home: 'హోమ్',
+    nav_records: 'వైద్య చరిత్ర',
+    nav_meds: 'మందులు',
+    nav_reminders: 'రిమైండర్లు',
+    nav_documents: 'డాక్యుమెంట్లు',
+    nav_search: 'ఆరోగ్య శోధన',
+    nav_family: 'కుటుంబ ప్రొఫైల్స్',
+    nav_settings: 'సెట్టింగ్స్',
+    action_add_history: 'వైద్య చరిత్ర నమోదు',
+    action_record_med: 'మందులు నమోదు చేయండి',
+    action_set_reminder: 'రిమైండర్ సెట్ చేయండి',
+    action_upload_doc: 'పత్రాలు అప్‌లోడ్ చేయండి',
+    action_search: 'రికార్డుల శోధన',
+    section_upcoming_reminders: 'రాబోయే రిమైండర్లు',
+    section_recent_activity: 'ఇటీవలి ఆరోగ్య వివరాలు',
+    section_recent_docs: 'ఆరోగ్య పత్రాలు',
+    section_quick_actions: 'త్వరిత వాయిస్ చర్యలు',
+    save: 'భద్రపరచు',
+    delete: 'తొలగించు',
+    edit: 'సవరించు',
+    close: 'మూసివేయి',
+    view: 'చూడండి',
+    download: 'డౌన్‌లోడ్',
+    search_placeholder: 'ఆరోగ్య రికార్డులను వెతకండి లేదా అడగండి...',
+    no_records: 'ఇంకా ఎటువంటి రికార్డులు నమోదు కాలేదు.',
+    no_reminders: 'ఎటువంటి రిమైండర్లు లేవు.',
+    no_documents: 'ఎటువంటి పత్రాలు లేవు.',
+    completed: 'మందు వేసుకున్నాను',
+    snooze: '15 నిమిషాలు వాయిదా',
+    due_now: 'మందు వేసుకోవాల్సిన సమయం',
+    original_transcript: 'అసలు మాటలు (వాయిస్)',
+    english_translation: 'ఆంగ్ల అనువాదం (English)',
+    notes: 'గమనికలు',
+    date: 'తేదీ',
+    time: 'సమయం',
+    category: 'వర్గం',
+    condition: 'అనారోగ్యం / లక్షణం',
+    medicine: 'మందు పేరు',
+    dosage: 'మోతాదు',
+    frequency: 'తరచుదనం',
+    treatment: 'పొందిన చికిత్స',
+    hospital: 'ఆసుపత్రి',
+    family_profile: 'ఆరోగ్య ప్రొఫైల్',
+    language: 'ఎంచుకున్న భాష',
+    theme: 'థీమ్',
+    text_size: 'అక్షరాల పరిమాణం',
+    high_contrast: 'అధిక కాంట్రాస్ట్',
+    logout: 'లాగౌట్'
+  },
+  hi: {
+    app_name: 'वॉइसकेयर (VoiceCare)',
+    tagline: 'आपका स्वास्थ्य। आपकी भाषा। आपकी आवाज़।',
+    greeting: 'नमस्ते',
+    talk_to_voicecare: 'वॉइसकेयर से बात करें',
+    listening: 'आपकी आवाज़ सुन रहे हैं...',
+    processing: 'आपकी बात को समझ रहे हैं...',
+    speak_now: 'अपनी मातृभाषा में सहजता से बोलें...',
+    tap_to_speak: 'बोलने के लिए माइक दबाएं',
+    confirm_info_question: 'क्या मैंने आपकी जानकारी सही समझी है?',
+    confirm_and_save: 'पुष्टि करें और सहेजें',
+    edit_info: 'जानकारी बदलें',
+    cancel: 'रद्द करें',
+    nav_home: 'होम',
+    nav_records: 'स्वास्थ्य रिकॉर्ड',
+    nav_meds: 'दवाइयाँ',
+    nav_reminders: 'रिमाइंडर',
+    nav_documents: 'दस्तावेज़',
+    nav_search: 'स्वास्थ्य खोज',
+    nav_family: 'परिवार प्रोफाइल',
+    nav_settings: 'सेटिंग्स',
+    action_add_history: 'बीमारी का इतिहास जोड़ें',
+    action_record_med: 'दवा दर्ज करें',
+    action_set_reminder: 'रिमाइंडर सेट करें',
+    action_upload_doc: 'दस्तावेज़ अपलोड करें',
+    action_search: 'रिकॉर्ड खोजें',
+    section_upcoming_reminders: 'आगामी रिमाइंडर',
+    section_recent_activity: 'हालिया स्वास्थ्य गतिविधि',
+    section_recent_docs: 'स्वास्थ्य दस्तावेज़',
+    section_quick_actions: 'त्वरित आवाज़ क्रियाएं',
+    save: 'सहेजें',
+    delete: 'हटाएं',
+    edit: 'संपादित करें',
+    close: 'बंद करें',
+    view: 'देखें',
+    download: 'डाउनलोड',
+    search_placeholder: 'रिकॉर्ड खोजें या सवाल पूछें...',
+    no_records: 'अभी तक कोई रिकॉर्ड दर्ज नहीं है।',
+    no_reminders: 'कोई सक्रिय रिमाइंडर नहीं है।',
+    no_documents: 'कोई दस्तावेज़ अपलोड नहीं है।',
+    completed: 'दवा ले ली',
+    snooze: '15 मिनट बाद',
+    due_now: 'दवा लेने का समय',
+    original_transcript: 'मूल बोल (Voice)',
+    english_translation: 'अंग्रेजी अनुवाद',
+    notes: 'टिप्पणी',
+    date: 'तारीख',
+    time: 'समय',
+    category: 'श्रेणी',
+    condition: 'रोग / लक्षण',
+    medicine: 'दवा का नाम',
+    dosage: 'खुराक',
+    frequency: 'आवृत्ति',
+    treatment: 'उपचार',
+    hospital: 'अस्पताल',
+    family_profile: 'प्रोफाइल',
+    language: 'पसंदीदा भाषा',
+    theme: 'थीम',
+    text_size: 'अक्षर का आकार',
+    high_contrast: 'उच्च कंट्रास्ट',
+    logout: 'लॉग आउट'
+  },
+  ta: {
+    app_name: 'வாய்ஸ்கேர் (VoiceCare)',
+    tagline: 'உங்கள் உடல்நலம். உங்கள் மொழி. உங்கள் குரல்.',
+    greeting: 'வணக்கம்',
+    talk_to_voicecare: 'வாய்ஸ்கேரிடம் பேசுங்கள்',
+    listening: 'உங்கள் குரலைக் கேட்கிறது...',
+    processing: 'புரிந்துகொள்கிறது...',
+    speak_now: 'உங்கள் சொந்த மொழியில் பேசுங்கள்...',
+    tap_to_speak: 'பேச மைக்ரோஃபோனைத் தொடவும்',
+    confirm_info_question: 'உங்கள் தகவலை நான் சரியாகப் புரிந்துகொண்டேனா?',
+    confirm_and_save: 'உறுதிப்படுத்தி சேமி',
+    edit_info: 'திருத்து',
+    cancel: 'ரத்து செய்',
+    nav_home: 'முகப்பு',
+    nav_records: 'மருத்துவப் பதிவுகள்',
+    nav_meds: 'மருந்துகள்',
+    nav_reminders: 'நினைவூட்டல்',
+    nav_documents: 'ஆவணங்கள்',
+    nav_search: 'தேடல்',
+    nav_family: 'குடும்பம்',
+    nav_settings: 'அமைப்புகள்',
+    action_add_history: 'மருத்துவ வரலாறு சேர்',
+    action_record_med: 'மருந்து பதிவு செய்',
+    action_set_reminder: 'நினைவூட்டல் அமை',
+    action_upload_doc: 'ஆவணம் பதிவேற்று',
+    action_search: 'பதிவுகளைத் தேடு',
+    section_upcoming_reminders: 'வரவிருக்கும் நினைவூட்டல்கள்',
+    section_recent_activity: 'சமீபத்திய உடல்நல விவரங்கள்',
+    section_recent_docs: 'மருத்துவ ஆவணங்கள்',
+    section_quick_actions: 'குரல் செயல்கள்',
+    save: 'சேமி',
+    delete: 'நீக்கு',
+    edit: 'திருத்து',
+    close: 'மூடு',
+    view: 'பார்',
+    download: 'பதிவிறக்கு',
+    search_placeholder: 'பதிவுகளைத் தேடுங்கள்...',
+    no_records: 'பதிவுகள் எதுவும் இல்லை.',
+    no_reminders: 'நினைவூட்டல்கள் இல்லை.',
+    no_documents: 'ஆவணங்கள் இல்லை.',
+    completed: 'சாப்பிட்டேன்',
+    snooze: '15 நிமிடம் தள்ளிவை',
+    due_now: 'மருந்து சாப்பிடும் நேரம்',
+    original_transcript: 'அசல் பேச்சு (Voice)',
+    english_translation: 'ஆங்கில மொழிபெயர்ப்பு',
+    notes: 'குறிப்புகள்',
+    date: 'தேதி',
+    time: 'நேரம்',
+    category: 'பிரிவு',
+    condition: 'நோய் / அறிகுறி',
+    medicine: 'மருந்து பெயர்',
+    dosage: 'அளவு',
+    frequency: 'அதிர்வெண்',
+    treatment: 'சிகிச்சை',
+    hospital: 'மருத்துவமனை',
+    family_profile: 'விவரக்குறிப்பு',
+    language: 'மொழி',
+    theme: 'வடிவமைப்பு',
+    text_size: 'எழுத்து அளவு',
+    high_contrast: 'உயர் மாறுபாடு',
+    logout: 'வெளியேறு'
+  },
+  kn: {
+    app_name: 'ವಾಯ್ಸ್‌ಕೇರ್ (VoiceCare)',
+    tagline: 'ನಿಮ್ಮ ಆರೋಗ್ಯ. ನಿಮ್ಮ ಭಾಷೆ. ನಿಮ್ಮ ಧ್ವನಿ.',
+    greeting: 'ನಮಸ್ಕಾರ',
+    talk_to_voicecare: 'ವಾಯ್ಸ್‌ಕೇರ್ ಜೊತೆ ಮಾತನಾಡಿ',
+    listening: 'ನಿಮ್ಮ ಧ್ವನಿ ಆಲಿಸಲಾಗುತ್ತಿದೆ...',
+    processing: 'ತಿಳಿದುಕೊಳ್ಳಲಾಗುತ್ತಿದೆ...',
+    speak_now: 'ನಿಮ್ಮ ಮಾತೃಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ...',
+    tap_to_speak: 'ಮಾತನಾಡಲು ಮೈಕ್ ಒತ್ತಿರಿ',
+    confirm_info_question: 'ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನಾನು ಸರಿಯಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇನೆಯೇ?',
+    confirm_and_save: 'ದೃಢೀಕರಿಸಿ ಉಳಿಸಿ',
+    edit_info: 'ತಿದ್ದುಪಡಿ ಮಾಡಿ',
+    cancel: 'ರದ್ದುಮಾಡಿ',
+    nav_home: 'ಮುಖಪುಟ',
+    nav_records: 'ಆರೋಗ್ಯ ದಾಖಲೆಗಳು',
+    nav_meds: 'ಔಷಧಿಗಳು',
+    nav_reminders: 'ಜ್ಞಾಪನೆಗಳು',
+    nav_documents: 'ದಾಖಲೆಗಳು',
+    nav_search: 'ಹುಡುಕಾಟ',
+    nav_family: 'ಕುಟುಂಬ',
+    nav_settings: 'ಸೆಟ್ಟಿಂಗ್ಸ್',
+    action_add_history: 'ಆರೋಗ್ಯ ಇತಿಹಾಸ ಸೇರಿಸಿ',
+    action_record_med: 'ಔಷಧಿ ದಾಖಲಿಸಿ',
+    action_set_reminder: 'ಜ್ಞಾಪನೆ ಹೊಂದಿಸಿ',
+    action_upload_doc: 'ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ',
+    action_search: 'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ',
+    section_upcoming_reminders: 'ಮುಂಬರುವ ಜ್ಞಾಪನೆಗಳು',
+    section_recent_activity: 'ಇತ್ತೀಚಿನ ಆರೋಗ್ಯ ವಿವರಗಳು',
+    section_recent_docs: 'ಆರೋಗ್ಯ ದಾಖಲೆಗಳು',
+    section_quick_actions: 'ಧ್ವನಿ ಕ್ರಿಯೆಗಳು',
+    save: 'ಉಳಿಸಿ',
+    delete: 'ಅಳಿಸಿ',
+    edit: 'ತಿದ್ದಿ',
+    close: 'ಮುಚ್ಚಿ',
+    view: 'ನೋಡಿ',
+    download: 'ಡೌನ್‌ಲೋಡ್',
+    search_placeholder: 'ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ...',
+    no_records: 'ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ.',
+    no_reminders: 'ಯಾವುದೇ ಜ್ಞಾಪನೆಗಳಿಲ್ಲ.',
+    no_documents: 'ಯಾವುದೇ ಕಡತಗಳಿಲ್ಲ.',
+    completed: 'ಔಷಧ ಸೇವಿಸಿದೆ',
+    snooze: '15 ನಿಮಿಷ ಮುಂದೂಡಿ',
+    due_now: 'ಔಷಧಿ ಸಮಯ',
+    original_transcript: 'ಮೂಲ ಧ್ವನಿ ವಿವರ',
+    english_translation: 'ಇಂಗ್ಲಿಷ್ ಅನುವಾದ',
+    notes: 'ಟಿಪ್ಪಣಿಗಳು',
+    date: 'ದಿನಾಂಕ',
+    time: 'ಸಮಯ',
+    category: 'ವರ್ಗ',
+    condition: 'ಕಾಯಿಲೆ / ಲಕ್ಷಣ',
+    medicine: 'ಔಷಧಿ ಹೆಸರು',
+    dosage: 'ಪ್ರಮಾಣ',
+    frequency: 'ಆವರ್ತನ',
+    treatment: 'ಚಿಕಿತ್ಸೆ',
+    hospital: 'ಆಸ್ಪತ್ರೆ',
+    family_profile: 'ಪ್ರೊಫೈಲ್',
+    language: 'ಭಾಷೆ',
+    theme: 'ಥೀಮ್',
+    text_size: 'ಅಕ್ಷರದ ಗಾತ್ರ',
+    high_contrast: 'ಹೆಚ್ಚಿನ ಕಾಂಟ್ರಾಸ್ಟ್',
+    logout: 'ಲಾಗ್ ಔಟ್'
+  },
+  ml: {
+    app_name: 'വോയ്സ്കെയർ (VoiceCare)',
+    tagline: 'നിങ്ങളുടെ ആരോഗ്യം. നിങ്ങളുടെ ഭാഷ. നിങ്ങളുടെ ശബ്ദം.',
+    greeting: 'നമസ്കാരം',
+    talk_to_voicecare: 'വോയ്സ്കെയറുമായി സംസാരിക്കൂ',
+    listening: 'നിങ്ങളുടെ ശബ്ദം കേൾക്കുന്നു...',
+    processing: 'മനസ്സിലാക്കുന്നു...',
+    speak_now: 'നിങ്ങളുടെ മാതൃഭാഷയിൽ സംസാരിക്കൂ...',
+    tap_to_speak: 'സംസാരിക്കാൻ മൈക്ക് തൊടുക',
+    confirm_info_question: 'നിങ്ങൾ പറഞ്ഞ വിവരങ്ങൾ ശരിയായി മനസ്സിലായോ?',
+    confirm_and_save: 'സ്ഥിരീകരിച്ച് സേവ് ചെയ്യുക',
+    edit_info: 'മാറ്റം വരുത്തുക',
+    cancel: 'റദ്ദാക്കുക',
+    nav_home: 'ഹോം',
+    nav_records: 'ആരോഗ്യ രേഖകൾ',
+    nav_meds: 'മരുന്നുകൾ',
+    nav_reminders: 'ഓർമ്മപ്പെടുത്തലുകൾ',
+    nav_documents: 'രേഖകൾ',
+    nav_search: 'തിരയുക',
+    nav_family: 'കുടുംബം',
+    nav_settings: 'ക്രമീകരണങ്ങൾ',
+    action_add_history: 'ചരിത്രം ചേർക്കുക',
+    action_record_med: 'മരുന്ന് രേഖപ്പെടുത്തുക',
+    action_set_reminder: 'ഓർമ്മപ്പെടുത്തൽ ചേർക്കുക',
+    action_upload_doc: 'രേഖകൾ അപ്‌ലോഡ് ചെയ്യുക',
+    action_search: 'രേഖകൾ തിരയുക',
+    section_upcoming_reminders: 'വരാനിരിക്കുന്ന ഓർമ്മപ്പെടുത്തലുകൾ',
+    section_recent_activity: 'സമീപകാല വിവരങ്ങൾ',
+    section_recent_docs: 'ആരോഗ്യ രേഖകൾ',
+    section_quick_actions: 'ശബ്ദ പ്രവർത്തനങ്ങൾ',
+    save: 'സേവ് ചെയ്യുക',
+    delete: 'മായ്ക്കുക',
+    edit: 'തിരുത്തുക',
+    close: 'അടയ്ക്കുക',
+    view: 'കാണുക',
+    download: 'ഡൗൺലോഡ്',
+    search_placeholder: 'രേഖകൾ തിരയുക...',
+    no_records: 'രേഖകൾ ലഭ്യമല്ല.',
+    no_reminders: 'ഓർമ്മപ്പെടുത്തലുകൾ ഇല്ല.',
+    no_documents: 'രേഖകൾ ലഭ്യമല്ല.',
+    completed: 'കഴിച്ചു',
+    snooze: '15 മിനിറ്റ് മാറ്റിവെക്കുക',
+    due_now: 'മരുന്ന് കഴിക്കേണ്ട സമയം',
+    original_transcript: 'യഥാർത്ഥ ശബ്ദം',
+    english_translation: 'ഇംഗ്ലീഷ് പരിഭാഷ',
+    notes: 'കുറിപ്പുകൾ',
+    date: 'തീയതി',
+    time: 'സമയം',
+    category: 'വിഭാഗം',
+    condition: 'രോഗം / ലക്ഷണം',
+    medicine: 'മരുന്നിന്റെ പേര്',
+    dosage: 'അളവ്',
+    frequency: 'ആവൃത്തി',
+    treatment: 'ചികിത്സ',
+    hospital: 'ആശുപത്രി',
+    family_profile: 'പ്രൊഫൈൽ',
+    language: 'ഭാഷ',
+    theme: 'തീം',
+    text_size: 'ടെക്സ്റ്റ് വലുപ്പം',
+    high_contrast: 'ഉയർന്ന കോൺട്രാസ്റ്റ്',
+    logout: 'പുറത്തിറങ്ങുക'
+  }
+};

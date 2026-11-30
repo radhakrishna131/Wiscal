@@ -1,0 +1,27 @@
+{
+  "name": "voicecare",
+  "version": "1.0.0",
+  "description": "VoiceCare – Your Health. Your Language. Your Voice. Multilingual AI-Powered Voice-First Personal Healthcare Management Application for India",
+  "scripts": {
+    "start": "PORT=3000 node backend/src/server.js",
+    "dev:backend": "node backend/src/server.js",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "build": "cd frontend && npm run build",
+    "test": "node scripts/test-e2e.js"
+  },
+  "keywords": [
+    "healthcare",
+    "multilingual",
+    "voice-first",
+    "telugu",
+    "hindi",
+    "tamil",
+    "kannada",
+    "malayalam",
+    "india",
+    "accessibility"
+  ],
+  "author": "VoiceCare Team",
+  "license": "MIT"
+}

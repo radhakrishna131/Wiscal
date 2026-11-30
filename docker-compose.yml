@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  voicecare:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voicecare-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - JWT_SECRET=voicecare-default-secure-secret-2026
+      - DB_PATH=/app/data/voicecare.db
+      # Optional external AI services (Leave empty for built-in local fallback)
+      - OPENAI_API_KEY=
+      - BHASHINI_API_KEY=
+      - GOOGLE_TRANSLATE_API_KEY=
+    volumes:
+      # Persistent SQLite database storage across container restarts
+      - voicecare_data:/app/data
+      # Persistent medical document uploads
+      - voicecare_uploads:/app/backend/uploads/documents
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  voicecare_data:
+    driver: local
+  voicecare_uploads:
+    driver: local
