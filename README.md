@@ -13,8 +13,8 @@
 ---
 
 ### 🎥 16:9 Demo Video & Live Deployment
-- **Watch Demo Video (16:9 MP4):** [demo_video_16x9.mp4](demo_video_16x9.mp4) *(73 seconds, full HD 1280x720 H.264/AAC with spoken narration)*
-- **Live Interactive Demo:** [https://fbeefc8abc8a4684-49-42-50-251.serveousercontent.com](https://fbeefc8abc8a4684-49-42-50-251.serveousercontent.com)
+- **Watch Demo Video (16:9 MP4):** [demo_video_16x9.mp4](demo_video_16x9.mp4) *(Full HD 1280x720 16:9, Light Healthcare Theme, Google AI Studio Voiceover & Keynote Transitions)*
+- **Live Interactive Demo:** [https://e304504c990c3747-49-42-50-251.serveousercontent.com](https://e304504c990c3747-49-42-50-251.serveousercontent.com)
 - **Evaluator Demo Credentials:** `demo@voicecare.org` / `demo1234`
 - **Video Generator Script:** [scripts/generate_demo_video.py](scripts/generate_demo_video.py)
 
