@@ -14,8 +14,8 @@
 
 ### 🎥 16:9 Demo Video & Live Deployment
 - **Watch Demo Video (16:9 MP4):** [demo_video_16x9.mp4](demo_video_16x9.mp4) *(Full HD 1280x720 16:9, Light Healthcare Theme, Google AI Studio Voiceover & Keynote Transitions)*
-- **Live Interactive Demo:** [https://e304504c990c3747-49-42-50-251.serveousercontent.com](https://e304504c990c3747-49-42-50-251.serveousercontent.com)
-- **Live URL:** [https://wiscal.vercel.app/](https://wiscal.vercel.app/)
+- **Production Live URL (Vercel):** [https://wiscal.vercel.app/](https://wiscal.vercel.app/)
+- **Live Interactive Tunnel:** [https://3443653c50c23a9e-49-42-50-251.serveousercontent.com](https://3443653c50c23a9e-49-42-50-251.serveousercontent.com)
 - **Evaluator Demo Credentials:** `demo@voicecare.org` / `demo1234`
 - **Video Generator Script:** [scripts/generate_demo_video.py](scripts/generate_demo_video.py)
 

@@ -21,88 +21,94 @@ export class SpeechRecognitionService {
   private recognition: any = null;
   private isListening: boolean = false;
 
-  constructor() {
+  public isSupported(): boolean {
+    if (typeof window === 'undefined') return false;
     const SpeechRecognition =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-
-    if (SpeechRecognition) {
-      this.recognition = new SpeechRecognition();
-      this.recognition.continuous = false;
-      this.recognition.interimResults = true;
-      this.recognition.maxAlternatives = 1;
-    }
-  }
-
-  public isSupported(): boolean {
-    return this.recognition !== null;
+    return Boolean(SpeechRecognition);
   }
 
   public startListening(options: SpeechRecognitionOptions): void {
-    if (!this.recognition) {
+    if (typeof window === 'undefined') return;
+
+    const SpeechRecognition =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
       if (options.onError) {
-        options.onError('Browser Speech Recognition is not supported in this browser. You can type or use the voice demo samples.');
+        options.onError('Browser Speech Recognition is not supported in this browser. Please use Chrome/Edge or tap any sample phrase / type below.');
       }
       return;
     }
 
-    if (this.isListening) {
+    // Abort and cleanly tear down any previous instance
+    if (this.recognition) {
       try {
-        this.recognition.stop();
+        this.recognition.abort();
       } catch (e) {
         // ignore
       }
+      this.recognition = null;
+      this.isListening = false;
     }
 
-    const bcp47 = LANGUAGE_SPEECH_MAP[options.language] || 'en-IN';
-    this.recognition.lang = bcp47;
-
-    this.recognition.onstart = () => {
-      this.isListening = true;
-      if (options.onStart) options.onStart();
-    };
-
-    this.recognition.onresult = (event: any) => {
-      let interim = '';
-      let final = '';
-
-      for (let i = event.resultIndex; i < event.results.length; ++i) {
-        const item = event.results[i];
-        if (item.isFinal) {
-          final += item[0].transcript;
-        } else {
-          interim += item[0].transcript;
-        }
-      }
-
-      const text = final || interim;
-      if (options.onResult && text.trim()) {
-        options.onResult(text, Boolean(final));
-      }
-    };
-
-    this.recognition.onerror = (event: any) => {
-      this.isListening = false;
-      let errorMsg = 'Could not capture speech. Please check microphone permission and speak again.';
-      if (event.error === 'not-allowed') {
-        errorMsg = 'Microphone permission was denied. Please allow microphone access in your browser settings.';
-      } else if (event.error === 'no-speech') {
-        errorMsg = 'No speech detected. Please tap the microphone and speak again.';
-      } else if (event.error === 'network') {
-        errorMsg = 'Speech network error. You can still use the sample phrases or type.';
-      }
-
-      if (options.onError) {
-        options.onError(errorMsg);
-      }
-    };
-
-    this.recognition.onend = () => {
-      this.isListening = false;
-      if (options.onEnd) options.onEnd();
-    };
-
     try {
-      this.recognition.start();
+      // Create a fresh instance for every session to avoid WebKit InvalidStateError
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      const bcp47 = LANGUAGE_SPEECH_MAP[options.language] || 'en-IN';
+      recognition.lang = bcp47;
+
+      recognition.onstart = () => {
+        this.isListening = true;
+        if (options.onStart) options.onStart();
+      };
+
+      recognition.onresult = (event: any) => {
+        let interim = '';
+        let final = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          const item = event.results[i];
+          if (item.isFinal) {
+            final += item[0].transcript;
+          } else {
+            interim += item[0].transcript;
+          }
+        }
+
+        const text = final || interim;
+        if (options.onResult && text.trim()) {
+          options.onResult(text, Boolean(final));
+        }
+      };
+
+      recognition.onerror = (event: any) => {
+        this.isListening = false;
+        let errorMsg = 'Could not capture speech. Please check microphone permission and speak again.';
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          errorMsg = 'Microphone permission was denied. Please allow microphone access in your browser URL bar.';
+        } else if (event.error === 'no-speech') {
+          errorMsg = 'No speech detected. Please tap the microphone and speak again.';
+        } else if (event.error === 'network') {
+          errorMsg = 'Speech network error (Google Speech API requires internet). You can still tap sample phrases or type.';
+        }
+
+        if (options.onError) {
+          options.onError(errorMsg);
+        }
+      };
+
+      recognition.onend = () => {
+        this.isListening = false;
+        if (options.onEnd) options.onEnd();
+      };
+
+      this.recognition = recognition;
+      recognition.start();
     } catch (err: any) {
       this.isListening = false;
       if (options.onError) {
@@ -112,12 +118,15 @@ export class SpeechRecognitionService {
   }
 
   public stopListening(): void {
-    if (this.recognition && this.isListening) {
+    if (this.recognition) {
       try {
         this.recognition.stop();
       } catch (e) {
-        // ignore
+        try {
+          this.recognition.abort();
+        } catch (e2) {}
       }
+      this.recognition = null;
       this.isListening = false;
     }
   }

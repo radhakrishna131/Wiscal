@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useActiveProfile } from '../../contexts/ActiveProfileContext';
 import { useAccessibility } from '../../contexts/AccessibilityContext';
@@ -37,12 +37,17 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   const [searchResult, setSearchResult] = useState<any | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [spokenFeedbackText, setSpokenFeedbackText] = useState<string>('');
+  
+  // Ref to always track latest transcript without stale closures
+  const transcriptRef = useRef<string>('');
+  const isSpeechSupported = speechService.isSupported();
 
   // Reset when modal opens/closes
   useEffect(() => {
     if (isOpen) {
       setState('IDLE');
       setTranscript('');
+      transcriptRef.current = '';
       setManualInput('');
       setErrorMsg(null);
       setParsedResponse(null);
@@ -58,6 +63,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   // Handle Speech Recognition trigger
   const handleStartListening = () => {
     setErrorMsg(null);
+    transcriptRef.current = '';
     setTranscript('');
     setState('LISTENING');
 
@@ -67,8 +73,10 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
         setState('LISTENING');
       },
       onResult: (text: string, isFinal: boolean) => {
+        transcriptRef.current = text;
         setTranscript(text);
-        if (isFinal) {
+        if (isFinal && text.trim()) {
+          speechService.stopListening();
           handleProcessTranscript(text);
         }
       },
@@ -77,10 +85,10 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
         setState('ERROR');
       },
       onEnd: () => {
-        // If stopped without final, process whatever was heard
-        if (state === 'LISTENING' && transcript.trim()) {
-          handleProcessTranscript(transcript);
-        } else if (state === 'LISTENING') {
+        const textHeard = transcriptRef.current.trim();
+        if (textHeard) {
+          handleProcessTranscript(textHeard);
+        } else {
           setState('IDLE');
         }
       }
@@ -89,8 +97,9 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
 
   const handleStopListening = () => {
     speechService.stopListening();
-    if (transcript.trim()) {
-      handleProcessTranscript(transcript);
+    const textHeard = transcriptRef.current.trim() || transcript.trim();
+    if (textHeard) {
+      handleProcessTranscript(textHeard);
     } else {
       setState('IDLE');
     }
@@ -210,14 +219,23 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             {/* Giant Prominent Mic Button */}
             <button
               onClick={handleStartListening}
-              className="w-24 h-24 rounded-full bg-teal-700 hover:bg-teal-800 text-white flex items-center justify-center shadow-xl shadow-teal-700/30 transition-transform active:scale-95 group mb-4 animate-mic-pulse"
+              className="w-24 h-24 rounded-full bg-teal-700 hover:bg-teal-800 text-white flex items-center justify-center shadow-xl shadow-teal-700/30 transition-transform active:scale-95 group mb-3 animate-mic-pulse"
               aria-label="Start recording speech"
             >
               <Mic className="w-12 h-12 transition-transform group-hover:scale-110" />
             </button>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
+            <span className="text-xs font-semibold text-teal-800 dark:text-teal-300 mb-4">
               {t.tap_to_speak}
             </span>
+
+            {!isSpeechSupported && (
+              <div className="w-full mb-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300 text-left flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold">Microphone Note:</span> Live browser speech recognition requires Google Chrome or Edge on HTTPS. You can also tap any phrase below or type directly to test voice parsing!
+                </div>
+              </div>
+            )}
 
             {/* One-Tap Voice Demo Samples */}
             <div className="w-full text-left pt-3 border-t border-slate-100 dark:border-slate-700">
