@@ -7,5 +7,6 @@ voicecare.db
 voicecare.db-journal
 voicecare.db-wal
 voicecare.db-shm
+video_frames/
 backend/uploads/documents/doc-*
 scripts/test-doc.txt
