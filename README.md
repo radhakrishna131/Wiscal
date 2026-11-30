@@ -257,3 +257,4 @@ npm test
 
 **VoiceCare** — *Your Health. Your Language. Your Voice.*  
 Built with ❤️ for people across India.
+
